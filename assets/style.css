@@ -1,0 +1,211 @@
+
+/* General */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f1f7f2;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.main-section {
+    padding: 35px 0;
+}
+
+.main-section .container {
+    max-width: 1250px;
+}
+
+/* Form */
+
+#stdForm {
+    background: #fff;
+    padding: 28px 32px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 25px;
+
+}
+
+.form-heading i {
+    font-size: 32px;
+    color: #1b1683;
+    margin-bottom: 8px;
+}
+
+.form-heading h2 {
+    font-size: 27px;
+    font-weight: 600;
+    color: #181762;
+}
+
+.form-heading p {
+    color: #888;
+    font-size: 20px;
+}
+
+/* Form Fields */
+
+#stdForm .form-group {
+    margin-bottom: 17px;
+}
+
+#stdForm label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+#stdForm label i {
+    color: #162683;
+    margin-right: 5px;
+}
+
+#stdForm .form-control {
+    height: 44px;
+    border: 1px solid #d2e5d7;
+    border-radius: 7px;
+    font-size: 15px;
+    box-shadow: none;
+}
+
+#stdForm textarea.form-control {
+    height: 65px;
+}
+
+#stdForm .form-control:focus {
+    border-color: #163983;
+    box-shadow: 0 0 0 2px rgba(22,131,63,0.10);
+}
+
+/* Add Button */
+
+#submitBtn {
+    background: #162a83;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#submitBtn:hover {
+    background: #11266b;
+}
+
+/* Student Records */
+
+.student-list {
+    width: 100%;
+    margin-top: 30px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+.student-list h3 {
+    font-size: 25px;
+    font-weight: 600;
+    color: #172062;
+    margin-bottom: 22px;
+}
+
+.student-list h3 i {
+    color: #164083;
+    margin-right: 8px;
+}
+
+/* Table */
+
+.student-list table {
+    width: 100%;
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+.student-list thead th {
+    background: #1b145c;
+    color: #cfe6e4;
+    padding: 14px 6px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: center;
+    border: none;
+}
+
+.student-list tbody td {
+    padding: 14px 6px;
+    text-align: center;
+    vertical-align: middle;
+    color: #444;
+}
+
+.student-list tbody tr:hover {
+    background: #f7f6fa4b;
+}
+
+/* Fees Status */
+
+.student-list .badge-success {
+    color: #f1f9f9fe;
+    padding: 6px 8px;
+    font-size: 12px;
+}
+
+/* Edit Delete */
+
+.student-list td:last-child {
+    white-space: nowrap;
+}
+
+.student-list .btn {
+    padding: 6px 9px;
+    margin: 2px;
+    border-radius: 5px;
+}
+
+.student-list .btn-info {
+    background: #e3e9ff;
+    color: #3617b1;
+    border: none;
+}
+
+.student-list .btn-danger {
+    background: #ffe5e5;
+    color: #d83232;
+    border: none;
+}
+
+/* Responsive */
+
+@media(max-width: 767px) {
+
+    #stdForm {
+        padding: 20px;
+    }
+
+    .student-list {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .student-list table {
+        min-width: 850px;
+    }
+
+    .form-heading h2 {
+        font-size: 23px;
+    }
+}
+

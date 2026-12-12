@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./assets/style.css">
+    <title>My Tasks</title>
+</head>
+<body>
+    
+<div class="main-section">
+    <div class="container">
+        <div class="row">
+        <div class="col-12 col-md-11 col-lg-11 mx-auto"></div>
+                <form id="stdForm">
+
+                    <div class="form-heading">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <h2>Student Registration</h2>
+                        <p>Enter student details below</p>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-user"></i> Student Name</label>
+                                <input type="text" class="form-control" id="fname" placeholder="Enter your Full name" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-envelope"></i> Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-phone"></i> Contact Number</label>
+                                <input type="text" class="form-control" id="contact" placeholder="Enter contact number" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-calendar"></i> Date of Birth</label>
+                                <input type="date" class="form-control" id="dob">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-venus-mars"></i> Gender</label>
+                                <select class="form-control" id="gender">
+                                    <option value="">Select Gender</option>
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-book"></i> Course</label>
+                                <select class="form-control" id="course">
+                                    <option value="">Select Course</option>
+                                    <option>BCA</option>
+                                    <option>MCA</option>
+                                    <option>BBA</option>
+                                    <option>MBA</option>
+                                    <option>B.Tech</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-wallet"></i> Fees Status</label>
+                                <select class="form-control" id="fees">
+                                    <option>Pending</option>
+                                    <option>Completed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-location-dot"></i> Address</label>
+                                <textarea class="form-control" id="address" placeholder="Enter address" rows="2"></textarea>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                        <i class="fa-solid fa-user-plus"></i> Add Student
+                    </button>
+              </form>
+
+              
+<div class="student-list">
+    <h3><i class="fa-solid fa-users"></i> Student Records</h3>
+
+    
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Contact No</th>
+                    <th>DOB</th>
+                    <th>Gender</th>
+                    <th>Course</th>
+                    <th>Fees Status</th>
+                    <th>Address</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="stdTableBody">
+                <tr>
+                    <td>Gayatri Patil</td>
+                    <td>gpatil@gmail.com</td>
+                    <td>9856324876</td>
+                    <td>04/04/2004</td>
+                    <td>Female</td>
+                    <td>MCA</td>
+                    <td><span class="badge badge-success">Completed</span></td>
+                    <td>Bhadgaon</td>
+                    <td>
+                        <button class="btn btn-sm btn-info">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="./assets/app.js"></script>
+</body>
+</html>
