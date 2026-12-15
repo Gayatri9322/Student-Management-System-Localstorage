@@ -12,7 +12,108 @@ const addressControl=document.getElementById('address')
 const stdTableBody=document.getElementById('stdTableBody')
 
 
-let stdArr=[];
+let stdArr=[
+    // {
+    //     name: "Gayatri Patil",
+    //     email: "gpatil@gmail.com",
+    //     contact: "7890657489",
+    //     dob: "14/04/2004",
+    //     gender: "Female",
+    //     course: "MCA",
+    //     fees: "Completed",
+    //     adress: "Jalgaon Maharashtra"
+    // },
+    // {
+    //     name: "Teju Pawar",
+    //     email: "tejupawar@gmail.com",
+    //     contact: "7890657488",
+    //     dob: "12/05/2003",
+    //     gender: "Female",
+    //     course: "BCA",
+    //     fees: "Pending",
+    //     adress: "Bhadgaon Maharashtra"
+    // },
+    // {
+    //     name: "Rahul Patil",
+    //     email: "rahulpatil@gmail.com",
+    //     contact: "7890657487",
+    //     dob: "15/06/2002",
+    //     gender: "Male",
+    //     course: "B.Tech",
+    //     fees: "Completed",
+    //     adress: "Jalgaon Maharashtra"
+    // },
+    // {
+    //     name: "Priya Chaudhari",
+    //     email: "priyachaudhari@gmail.com",
+    //     contact: "7890657486",
+    //     dob: "20/07/2004",
+    //     gender: "Female",
+    //     course: "MCA",
+    //     fees: "Pending",
+    //     adress: "Pachora Maharashtra"
+    // },
+    // {
+    //     name: "Amit Pawar",
+    //     email: "amitpawar@gmail.com",
+    //     contact: "7890657485",
+    //     dob: "10/08/2003",
+    //     gender: "Male",
+    //     course: "BCA",
+    //     fees: "Completed",
+    //     adress: "Bhadgaon Maharashtra"
+    // },
+    // {
+    //     name: "Sneha Patil",
+    //     email: "snehapatil@gmail.com",
+    //     contact: "7890657484",
+    //     dob: "25/09/2004",
+    //     gender: "Female",
+    //     course: "MCA",
+    //     fees: "Pending",
+    //     adress: "Dhule Maharashtra"
+    // },
+    // {
+    //     name: "Akash Mahajan",
+    //     email: "akashmahajan@gmail.com",
+    //     contact: "7890657483",
+    //     dob: "18/10/2002",
+    //     gender: "Male",
+    //     course: "B.Tech",
+    //     fees: "Completed",
+    //     adress: "Nashik Maharashtra"
+    // },
+    // {
+    //     name: "Pooja Shinde",
+    //     email: "poojashinde@gmail.com",
+    //     contact: "7890657482",
+    //     dob: "05/11/2003",
+    //     gender: "Female",
+    //     course: "BCA",
+    //     fees: "Pending",
+    //     adress: "Pune Maharashtra"
+    // },
+    // {
+    //     name: "Nikhil Deshmukh",
+    //     email: "nikhildeshmukh@gmail.com",
+    //     contact: "7890657481",
+    //     dob: "22/12/2002",
+    //     gender: "Male",
+    //     course: "MCA",
+    //     fees: "Completed",
+    //     adress: "Aurangabad Maharashtra"
+    // },
+    // {
+    //     name: "Snehal More",
+    //     email: "snehalmore@gmail.com",
+    //     contact: "7890657480",
+    //     dob: "16/03/2004",
+    //     gender: "Female",
+    //     course: "BCA",
+    //     fees: "Pending",
+    //     adress: "Jalgaon Maharashtra"
+    // }
+];
 
 // localStorage.setItem('Stdinfo',JSON.stringify(stdArr))
 if(localStorage.getItem('Stdinfo')){
