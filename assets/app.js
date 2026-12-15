@@ -75,7 +75,7 @@ stdArr[getIndex]=Update_Obj;
     stdForm.reset();
     updateTodoBtn.classList.add('d-none');
     addTodoBtn.classList.remove('d-none');
-    addTaskTitle.innerText='Add a Task';
+    addTaskTitle.innerText='Add a Student Details';
     swal.fire({
     title:`New Student Info wit Id ${Update_Id} Updated Successfully!!!`,
     timer : 3000 ,
