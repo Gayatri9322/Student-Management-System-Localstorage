@@ -84,6 +84,29 @@ stdArr[getIndex]=Update_Obj;
 
  createTable(stdArr);
 }
+function onRemove(ele){
+  let REMOVE_ID = ele.closest('tr').id;
+  Swal.fire({
+  title: `Do you want remove the Student with id ${REMOVE_ID}?`,
+  showDenyButton: true,
+  showCancelButton: true,
+  confirmButtonText: "Confirm",
+  denyButtonText: `Don't Remove`
+}).then((result) => {
+  if (result.isConfirmed){
+    let removeIndex=stdArr.findIndex(s=>s.stdId==REMOVE_ID)
+    stdArr.splice(removeIndex,1);
+    localStorage.setItem('Stdinfo',JSON.stringify(stdArr));
+    ele.closest('tr').remove()
+    Swal.fire({
+    title: `The blog with id ${REMOVE_ID} is removed successfully!!!.`,
+    icon: 'success',
+    timer:3000
+})
+}
+});
+
+}
 
 
 function createTable(arr){
@@ -165,11 +188,6 @@ swal.fire({
     icon: "success"
 })
 }
-
-
-
-
-
 
 stdForm.addEventListener('submit',onAddstd)
 updateTodoBtn.addEventListener('click',onUpdate)
