@@ -10,116 +10,19 @@ const courseConteol=document.getElementById('course')
 const feesControl=document.getElementById('fees')
 const addressControl=document.getElementById('address')
 const stdTableBody=document.getElementById('stdTableBody')
+const addTodoBtn=document.getElementById('addTodoBtn')
+const updateTodoBtn=document.getElementById('updateTodoBtn')
+const addTaskTitle=document.getElementById('addTaskTitle')
 
 
-let stdArr=[
-    // {
-    //     name: "Gayatri Patil",
-    //     email: "gpatil@gmail.com",
-    //     contact: "7890657489",
-    //     dob: "14/04/2004",
-    //     gender: "Female",
-    //     course: "MCA",
-    //     fees: "Completed",
-    //     adress: "Jalgaon Maharashtra"
-    // },
-    // {
-    //     name: "Teju Pawar",
-    //     email: "tejupawar@gmail.com",
-    //     contact: "7890657488",
-    //     dob: "12/05/2003",
-    //     gender: "Female",
-    //     course: "BCA",
-    //     fees: "Pending",
-    //     adress: "Bhadgaon Maharashtra"
-    // },
-    // {
-    //     name: "Rahul Patil",
-    //     email: "rahulpatil@gmail.com",
-    //     contact: "7890657487",
-    //     dob: "15/06/2002",
-    //     gender: "Male",
-    //     course: "B.Tech",
-    //     fees: "Completed",
-    //     adress: "Jalgaon Maharashtra"
-    // },
-    // {
-    //     name: "Priya Chaudhari",
-    //     email: "priyachaudhari@gmail.com",
-    //     contact: "7890657486",
-    //     dob: "20/07/2004",
-    //     gender: "Female",
-    //     course: "MCA",
-    //     fees: "Pending",
-    //     adress: "Pachora Maharashtra"
-    // },
-    // {
-    //     name: "Amit Pawar",
-    //     email: "amitpawar@gmail.com",
-    //     contact: "7890657485",
-    //     dob: "10/08/2003",
-    //     gender: "Male",
-    //     course: "BCA",
-    //     fees: "Completed",
-    //     adress: "Bhadgaon Maharashtra"
-    // },
-    // {
-    //     name: "Sneha Patil",
-    //     email: "snehapatil@gmail.com",
-    //     contact: "7890657484",
-    //     dob: "25/09/2004",
-    //     gender: "Female",
-    //     course: "MCA",
-    //     fees: "Pending",
-    //     adress: "Dhule Maharashtra"
-    // },
-    // {
-    //     name: "Akash Mahajan",
-    //     email: "akashmahajan@gmail.com",
-    //     contact: "7890657483",
-    //     dob: "18/10/2002",
-    //     gender: "Male",
-    //     course: "B.Tech",
-    //     fees: "Completed",
-    //     adress: "Nashik Maharashtra"
-    // },
-    // {
-    //     name: "Pooja Shinde",
-    //     email: "poojashinde@gmail.com",
-    //     contact: "7890657482",
-    //     dob: "05/11/2003",
-    //     gender: "Female",
-    //     course: "BCA",
-    //     fees: "Pending",
-    //     adress: "Pune Maharashtra"
-    // },
-    // {
-    //     name: "Nikhil Deshmukh",
-    //     email: "nikhildeshmukh@gmail.com",
-    //     contact: "7890657481",
-    //     dob: "22/12/2002",
-    //     gender: "Male",
-    //     course: "MCA",
-    //     fees: "Completed",
-    //     adress: "Aurangabad Maharashtra"
-    // },
-    // {
-    //     name: "Snehal More",
-    //     email: "snehalmore@gmail.com",
-    //     contact: "7890657480",
-    //     dob: "16/03/2004",
-    //     gender: "Female",
-    //     course: "BCA",
-    //     fees: "Pending",
-    //     adress: "Jalgaon Maharashtra"
-    // }
-];
+let stdArr=[];
+
 
 // localStorage.setItem('Stdinfo',JSON.stringify(stdArr))
 if(localStorage.getItem('Stdinfo')){
     stdArr=JSON.parse(localStorage.getItem('Stdinfo'))  //for get
 }
-cl(stdArr)
+// cl(stdArr)
 
 
 
@@ -130,6 +33,58 @@ function setCompletedState(val){
         return 'badge-danger';
     }
 }
+
+function onEdit(ele){
+  Edit_Id=ele.closest('tr').id;
+  let Edit_Obj=stdArr.find(s=>{
+        return s.stdId===Edit_Id
+    })
+    nameControl.value=Edit_Obj.name;
+    emailControl.value=Edit_Obj.email;
+    contactControl.value=Edit_Obj.contact;
+    dobControl.value=Edit_Obj.dob;
+    genderControl.value=Edit_Obj.gender;
+    courseConteol.value=Edit_Obj.course;
+    feesControl.value=Edit_Obj.fees ;
+    addressControl.value=Edit_Obj.adress;
+    addTodoBtn.classList.add('d-none');
+    updateTodoBtn.classList.remove('d-none');
+    addTaskTitle.innerText='Update a Student Info'
+    localStorage.setItem("Edit_Id",Edit_Id)
+    
+}
+
+function onUpdate(){
+    let Update_Id=localStorage.getItem('Edit_Id');
+    let Update_Obj={
+        name:nameControl.value,
+        email:emailControl.value,
+        contact:contactControl.value,
+        dob:dobControl.value,
+        gender:genderControl.value,
+        course:courseConteol.value,
+        fees:feesControl.value,
+        adress:addressControl.value,
+        stdId:Update_Id
+    }
+    let getIndex=stdArr.findIndex(s=>{
+        return s.stdId===Update_Id
+})
+stdArr[getIndex]=Update_Obj;
+    localStorage.setItem("Stdinfo",JSON.stringify(stdArr))
+    stdForm.reset();
+    updateTodoBtn.classList.add('d-none');
+    addTodoBtn.classList.remove('d-none');
+    addTaskTitle.innerText='Add a Task';
+    swal.fire({
+    title:`New Student Info wit Id ${Update_Id} Updated Successfully!!!`,
+    timer : 3000 ,
+    icon: "success"
+})
+
+ createTable(stdArr);
+}
+
 
 function createTable(arr){
     let result='';
@@ -196,10 +151,10 @@ tr.innerHTML=`<td>${newObj.name}</td>
                     </td>
                     <td>${newObj.adress}</td>
                     <td>
-                        <button class="btn btn-sm btn-info">
+                        <button class="btn btn-sm btn-info" onClick="onEdit(this)">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </button>
-                        <button class="btn btn-sm btn-danger">
+                        <button class="btn btn-sm btn-danger" onClick="onRemove(this)">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </td>`
@@ -217,3 +172,4 @@ swal.fire({
 
 
 stdForm.addEventListener('submit',onAddstd)
+updateTodoBtn.addEventListener('click',onUpdate)
